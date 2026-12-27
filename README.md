@@ -46,11 +46,13 @@ cardinality of a cap set in a given dimension.
 | `algorithm_chatgpt.jl` | AI-generated optimization |
 | `hyperplanes.jl` | Generation of affine hyperplanes |
 | `probability.jl` | Probability of forming an affine line |
+| `python_algorithms.py` | Original Python implementations |
 
 ## Requirements
 
 - Julia
 - No additional Julia packages required
+- Python (for the original Python implementations)
 
 ## Running the Algorithms
 
