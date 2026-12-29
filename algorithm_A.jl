@@ -1,6 +1,13 @@
 include("common.jl")
 
 # Algorithm A: Minimum Point Removal
+# This algorithm starts with all points and finds all lines.
+# It then removes as few points as possible so that no line remains.
+# The remaining points form a maximum cap set.
+
+
+# Finds all lines by calculating the third point for every pair
+# of distinct points. Duplicate lines are not added.
 
 function find_lines3(cards)
 
@@ -31,6 +38,12 @@ function find_lines3(cards)
     return lines
 end
 
+
+# Selects a line and creates three branches, one for each
+# possible point to remove. All lines containing the removed
+# point are deleted. This process is repeated recursively
+# until no line remains. Branches that remove more points
+# than the best solution found so far are stopped.
 
 function min_remove(lines, removed, best)
 
@@ -72,6 +85,10 @@ function min_remove(lines, removed, best)
     return best
 end
 
+
+# Finds all lines and determines the smallest collection
+# of points that must be removed. It then returns all
+# remaining points, which form a maximum cap set.
 
 function find_max_cap_A3(cards)
 
