@@ -3,11 +3,16 @@
 ## Overview
 
 This repository accompanies the mathematical research project
-"Maximum Cap Set Algorithms".
+"Maximum Cap Set Algorithms", inspired by the card game SET.
 
-The project investigates computational methods for finding
-maximum cap sets in finite vector spaces over F₃, inspired
-by the mathematical structure of the card game SET.
+The goal is to find the largest possible collection of points
+in F₃ⁿ without containing an affine line.
+
+The project compares different algorithms, investigates the
+hyperplane conjecture and calculates the probability of forming
+a line.
+
+The source code is written in Julia and Python.
 
 ## Mathematical Background
 
