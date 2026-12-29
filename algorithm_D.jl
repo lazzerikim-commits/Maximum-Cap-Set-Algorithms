@@ -1,6 +1,17 @@
 include("algorithm_C.jl")
 
 # Algorithm D: Using Affine Symmetries
+# This algorithm reduces the search space by fixing
+# n+1 affinely independent points at the beginning.
+# It then uses Algorithm C to find the largest possible
+# extension of these points.
+
+
+# Creates the fixed starting points and calculates all
+# points that would form a line with two fixed points.
+# These blocked points are excluded from the available
+# points. Algorithm C then continues the search and
+# returns a maximum cap set.
 
 function find_max_cap_D3(cards, attributes)
 
