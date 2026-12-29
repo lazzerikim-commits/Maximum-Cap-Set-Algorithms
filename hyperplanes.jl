@@ -1,6 +1,11 @@
 include("common.jl")
 
 # Generate all distinct affine hyperplanes in F_3^n
+# For every nonzero vector i and every value b in {0, 1, 2},
+# collect all points x satisfying the equation i*x = b modulo 3,
+# where i*x represents the dot product.
+# Duplicate hyperplanes are not added.
+# The function returns all distinct affine hyperplanes.
 
 function hyperplanes(attributes)
 
