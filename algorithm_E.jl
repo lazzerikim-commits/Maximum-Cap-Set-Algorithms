@@ -1,6 +1,17 @@
 include("algorithm_C.jl")
 
 # Algorithm E: Starting from a Hyperplane
+# This algorithm starts with a maximum cap set in dimension n-1
+# and embeds it into dimension n by adding a zero coordinate.
+# It then uses Algorithm C to find the largest possible extension.
+
+
+# Finds a maximum cap set in the lower dimension and uses it
+# as the starting collection. Points that would form a line
+# with two starting points are blocked and removed from the
+# available points. Algorithm C then continues the search.
+# The result is the largest possible extension of the starting
+# collection, but not necessarily a maximum cap set in dimension n.
 
 function find_max_cap_E3(cards_input, attributes)
 
