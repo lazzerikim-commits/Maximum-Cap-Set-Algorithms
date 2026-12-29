@@ -1,6 +1,10 @@
 include("common.jl")
 
 # Generate all combinations of n distinct points
+# Generates all points and recursively selects n distinct
+# points. Only points appearing after the last selected
+# point are considered to avoid duplicate combinations.
+# Returns all possible combinations of n points.
 
 function n_points(values, attributes, n)
 
@@ -44,6 +48,13 @@ end
 
 
 # Calculate the probability of containing at least one affine line in F_3^n
+# Generates all possible combinations of n distinct points
+# and checks whether each combination contains a line.
+# Counts the total number of combinations and the number
+# of combinations containing at least one line.
+# The probability is obtained by dividing the second
+# number by the first.
+# Since the line check uses modulo 3, values must be 3.
 
 function probability(values, attributes, n)
 
