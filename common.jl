@@ -1,4 +1,12 @@
+# Common Functions
+# These functions are used by Algorithms A-E to generate
+# points, check for lines and calculate blocked points.
+
+
 # Generate all points in F_p^n
+# Builds all possible combinations of coordinate values
+# from 0 to p-1. The number of coordinates is determined
+# by attributes, which represents the dimension n.
 
 function cards(value, attributes)
 
@@ -29,6 +37,10 @@ end
 
 
 # Check whether a collection contains a line
+# Checks every triple of distinct points in F_3^n.
+# If their sum is zero modulo 3 in every coordinate,
+# the three points form a line.
+# Returns true if a line is found and false otherwise.
 
 function is_there_line3(cards)
 
@@ -59,6 +71,12 @@ end
 
 
 # Calculate blocked points
+# For a given point a1 and every distinct point a2
+# in the collection, calculates the third point of
+# their line using a1 + 2(a2 - a1) modulo 3.
+# Returns the collection of blocked points without
+# duplicates. These points cannot be added without
+# forming a line.
 
 function collinear_points_3(cards, a1)
 
