@@ -2,69 +2,67 @@
 
 ## Overview
 
-This repository accompanies the mathematical research project
-"Maximum Cap Set Algorithms", inspired by the card game SET.
+This repository contains the code used in my mathematics project
+"Maximum Cap Set Algorithms", based on the card game SET.
 
-The goal is to find the largest possible collection of points
-in F₃ⁿ without containing an affine line.
+The main goal is to find the largest possible subset of F₃ⁿ
+that does not contain an affine line.
 
-The project compares different algorithms, investigates the
-hyperplane conjecture and calculates the probability of forming
-a line.
+In this project, I compare different algorithms, explore the
+hyperplane conjecture and study the probability of finding
+a line in a randomly chosen subset.
 
-The source code is written in Julia and Python.
+The algorithms are written in Python and Julia.
 
 ## Mathematical Background
 
-A cap set is a subset of a finite affine space containing
-no three distinct collinear points.
+A cap set is a set of points containing no three distinct
+collinear points.
 
 In F₃ⁿ, three distinct points a, b and c are collinear
 if and only if
 
 a + b + c = 0.
 
-The objective is to determine the maximum possible
-cardinality of a cap set in a given dimension.
+The aim is to find the largest cap set for a given dimension n.
 
 ## Algorithms
 
 | Algorithm | Description |
 | --- | --- |
 | A | Minimum point removal |
-| B | Recursive backtracking with line checking |
-| C | Recursive backtracking with blocked points |
-| D | Search space reduction using affine symmetries |
-| E | Extension of a cap set embedded in a hyperplane |
-| ChatGPT | AI-assisted optimization using bitmasks, precomputation, greedy construction, graph colouring and branch-and-bound |
+| B | Backtracking with line checking |
+| C | Backtracking with blocked points |
+| D | Backtracking using affine symmetries |
+| E | Starting with a cap set in a hyperplane |
+| ChatGPT | Optimized algorithm using bitmasks, precomputation, greedy construction, graph colouring and branch-and-bound |
 
-## Repository Structure
+## Files
 
-| File | Description |
+| File | Content |
 | --- | --- |
-| `common.jl` | Shared mathematical functions |
+| `common.jl` | Functions used by multiple algorithms |
 | `algorithm_A.jl` | Algorithm A |
 | `algorithm_B.jl` | Algorithm B |
 | `algorithm_C.jl` | Algorithm C |
 | `algorithm_D.jl` | Algorithm D |
 | `algorithm_E.jl` | Algorithm E |
-| `algorithm_chatgpt.jl` | AI-generated optimization |
+| `algorithm_chatgpt.jl` | AI-assisted algorithm |
 | `hyperplanes.jl` | Generation of affine hyperplanes |
-| `probability.jl` | Probability of forming an affine line |
-| `python_algorithms.py` | Original Python implementations |
+| `probability.jl` | Probability calculations |
+| `python_algorithms.py` | Original Python algorithms |
 
 ## Requirements
 
-- Julia
-- No additional Julia packages required
-- Python (for the original Python implementations)
+- Julia (no additional packages needed)
+- Python (for the original implementations)
 
-## Running the Algorithms
+## How to Run the Code
 
-Download or clone this repository and open Julia in
-the repository directory.
+Download the repository and open Julia in the corresponding
+folder.
 
-For example, to execute Algorithm D in dimension 3:
+For example, to run Algorithm D in dimension 3:
 
 ```julia
 include("algorithm_D.jl")
@@ -78,31 +76,30 @@ println(length(result))
 println(is_there_line3(result))
 ```
 
-The final line checks whether the resulting set contains
-three distinct collinear points. A valid cap set returns false.
+The last line checks if the resulting set contains a line.
+If the result is a cap set, it returns false.
 
-Additional execution examples are provided in the
-individual algorithm files.
+More examples can be found in the individual algorithm files.
 
 ## Hyperplane Conjecture
 
-The project investigates whether, in every dimension n,
-there exists a maximum cap set whose intersection with
-an affine hyperplane is a maximum cap set of dimension n-1.
+The conjecture states that for every dimension n ≥ 2,
+there exists a maximum cap set whose intersection with an
+affine hyperplane is a maximum cap set of dimension n-1.
 
-Algorithm E is motivated by this conjecture.
+This idea is used in Algorithm E.
 
-The conjecture is not assumed to be proven in general.
+The conjecture is not proven in general.
 
-## Probability of Forming an Affine Line
+## Probability
 
-The repository also investigates the probability that
-a uniformly selected subset of F₃ⁿ contains at least
-one affine line.
+Another part of the project studies the probability that
+a randomly chosen subset of a given size in F₃ⁿ contains
+at least one affine line.
 
 ## Known Maximum Cap Set Sizes
 
-| Dimension | Maximum cardinality |
+| Dimension | Maximum size |
 | --- | --- |
 | 1 | 2 |
 | 2 | 4 |
@@ -111,14 +108,8 @@ one affine line.
 | 5 | 45 |
 | 6 | 112 |
 
-## AI-Assisted Optimization
+## Use of AI
 
-The implementation in `algorithm_chatgpt.jl` was generated
-with the assistance of OpenAI's ChatGPT and is included
-for computational comparison with the original algorithms.
-
-## Purpose
-
-This repository is intended for mathematical research,
-computational experimentation, reproducibility and
-educational purposes.
+ChatGPT was used to generate an optimized version of the
+algorithm. This version is included in `algorithm_chatgpt.jl`
+to compare its performance with the original algorithms.
