@@ -54,8 +54,8 @@ The aim is to find the largest cap set for a given dimension n.
 
 ## Requirements
 
-- Julia (no additional packages needed)
-- Python (for the original implementations)
+- Julia 
+- Python 
 
 ## How to Run the Code
 
@@ -79,7 +79,6 @@ println(is_there_line3(result))
 The last line checks if the resulting set contains a line.
 If the result is a cap set, it returns false.
 
-More examples can be found in the individual algorithm files.
 
 ## Hyperplane Conjecture
 
@@ -106,10 +105,14 @@ at least one affine line.
 | 3 | 9 |
 | 4 | 20 |
 | 5 | 45 |
-| 6 | 112 |
+
 
 ## Use of AI
 
-ChatGPT was used to generate an optimized version of the
-algorithm. This version is included in `algorithm_chatgpt.jl`
-to compare its performance with the original algorithms.
+## Use of AI
+
+ChatGPT was used to:
+- Translate my original Python code into Julia.
+- Structure and organize the repository files.
+- Generate an optimized algorithm for comparison.
+- Assist with writing this README.
